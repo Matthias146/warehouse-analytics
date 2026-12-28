@@ -1,5 +1,6 @@
 import pytest
 
+from warehouse_analytics.errors import InvalidLocationCodeError
 from warehouse_analytics.storage_location import parse_location_code
 
 
@@ -31,7 +32,7 @@ def test_parse_lowest_location_code():
 
 
 def test_parse_location_code_rejects_empty_string():
-    with pytest.raises(ValueError):
+    with pytest.raises(InvalidLocationCodeError):
         parse_location_code("")
 
 
@@ -57,7 +58,7 @@ def test_parse_location_code_rejects_empty_string():
     ],
 )
 def test_parse_location_code_rejects_invalid_code(code, part):
-    with pytest.raises(ValueError, match=part):
+    with pytest.raises(InvalidLocationCodeError, match=part):
         parse_location_code(code)
 
 
