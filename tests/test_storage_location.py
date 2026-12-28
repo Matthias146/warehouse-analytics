@@ -1,6 +1,6 @@
 import pytest
-from warehouse_analytics.errors import InvalidLocationCodeError
 
+from warehouse_analytics.errors import InvalidLocationCodeError
 from warehouse_analytics.storage_location import parse_location_code
 
 
